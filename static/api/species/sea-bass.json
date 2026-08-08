@@ -2,7 +2,7 @@
 {
   "id": "sea-bass",
   "name": "Sea Bass",
-  "region": "North west Atlantic",
+  "region": "North East Atlantic",
   "image": "/api/species/seabass.jpg",
   "descriptionMdSrc": "/api/species/seabass.md", 
   "coords": [

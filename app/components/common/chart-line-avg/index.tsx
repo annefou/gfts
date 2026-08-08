@@ -73,9 +73,13 @@ function LineAvgChartContent(
 
   const stdVals = data.flatMap((d) => [d.min, d.max]);
 
+  // SVG y grows downward, so the range must run bottom -> top for the domain
+  // minimum to sit at the bottom of the plot. The previous order inverted the
+  // axis, making temperature and salinity appear to decrease as they rose.
+  // Matches the individual-view scale in chart-utils/use-scales.tsx.
   const yScale = scaleLinear()
     .domain(extent(stdVals) as [number, number])
-    .range([dataArea.y + 8, dataArea.y2])
+    .range([dataArea.y2, dataArea.y + 8])
     .nice();
 
   const xScale = scaleLinear()
